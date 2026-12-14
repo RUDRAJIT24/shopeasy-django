@@ -9,8 +9,8 @@ class Category(models.Model):
         verbose_name_plural = "categories"
         ordering = ["name"]
 
-    # def __str__(self):
-    #     return self.name
+    def __str__(self):
+        return self.name
 
 class Product(models.Model):
     category = models.ForeignKey(
@@ -19,6 +19,9 @@ class Product(models.Model):
         related_name="products"
     )
 
+    # SE-ABCD-DDMMYY-XXXX
+    # SE-STRY-121226-0001
+    sku = models.CharField(max_length=25, null=True)
     name = models.CharField(max_length=120)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
@@ -30,6 +33,6 @@ class Product(models.Model):
     class Meta:
         ordering = ["name"]
 
-    # def __str__(self):
-    #     return self.name
+    def __str__(self):
+        return self.name
 
