@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
 from .models import Product
+from products.models import Product
 from django.http.response import Http404
 from django.http.request import HttpRequest
 from django.urls import reverse
@@ -56,19 +57,15 @@ def product_list(request: HttpRequest):
     )
 
 def product_details(request, pk):
-    data = {}
-    for i in temp_data:
-        if i["id"] == pk:
-            data = i
-            break
-
-    if not data:
-        raise Http404(f"Product with ID '{pk}' was not found")
+    try:
+        qs = Product.objects.get(pk=pk)
+    except Product.DoesNotExist:
+        raise Http404("Not found")
 
     return render(
         request,
         "products/product_details.html",
-        {"data": data}
+        {"data": qs}
     )
 
 def product_json(request, pk: int):
